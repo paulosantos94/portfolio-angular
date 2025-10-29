@@ -1,0 +1,41 @@
+<ng-container *ngIf="isAuthenticated; else auth">
+    <header class="cabecalho">
+            <nav class="cabecalho__menu">
+                    <a class="cabecalho__menu__link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+                    <a class="cabecalho__menu__link" routerLink="/about" routerLinkActive="active">Sobre mim</a>
+                    <button class="cabecalho__menu__link" (click)="logout()" style="background:none;border:none;cursor:pointer">Sair</button>
+            </nav>
+    </header>
+
+    <router-outlet></router-outlet>
+
+    <footer class="rodape">
+            <p>Desenvolvido por Alura.</p>
+    </footer>
+</ng-container>
+
+<ng-template #auth>
+    <div class="auth-overlay">
+        <div class="auth-box">
+            <h2>Entrar no portfólio</h2>
+            <form (ngSubmit)="login()">
+                <label>
+                    Nome
+                    <input name="name" [(ngModel)]="name" required />
+                </label>
+                <label>
+                    Senha
+                    <input name="password" type="password" [(ngModel)]="password" required />
+                </label>
+                <div class="auth-actions">
+                    <button type="submit" [disabled]="loading">Entrar</button>
+                </div>
+            </form>
+            <div class="auth-status">
+                <div *ngIf="loading" class="loader"></div>
+                <p class="error" *ngIf="error">{{ error }}</p>
+                <p *ngIf="!loading" class="hint">Senha de exemplo: <strong>1234</strong></p>
+            </div>
+        </div>
+    </div>
+</ng-template>

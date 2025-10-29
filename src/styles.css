@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:wght@400;600&display=swap');
+
+:root {
+    /* cores frias e leves */
+    --cor-primaria: #071024; /* fundo azul muito escuro */
+    --cor-secundaria: #e6f2ff; /* texto claro */
+    --cor-terciaria: #4fb3ff; /* acento azul-ciano */
+    --cor-hover: #2b6f9e; /* hover mais escuro */
+
+    --fonte-primaria: 'Krona One', sans-serif;
+    --fonte-secundaria: 'Montserrat', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(180deg, #071024 0%, #08162a 100%);
+    color: var(--cor-secundaria);
+    min-height: 100vh;
+    font-family: var(--fonte-secundaria);
+}
+
+/* estilos básicos de conteúdo */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2.5rem;
+}
